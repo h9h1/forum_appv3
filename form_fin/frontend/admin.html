@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum TP - Administration</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            background: #f7fafc;
+        }
+        
+        .admin-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .admin-header h1 {
+            margin: 0;
+            font-size: 2em;
+        }
+        
+        .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .back-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: #718096;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .admin-section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .admin-section h2 {
+            color: #2d3748;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #a0aec0;
+        }
+        
+        .empty-state i {
+            font-size: 3em;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        
+        .user-list {
+            list-style: none;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .user-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+        
+        .user-item:hover {
+            background: #f7fafc;
+        }
+        
+        .user-item:last-child {
+            border-bottom: none;
+        }
+        
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .user-username {
+            font-weight: bold;
+            color: #2d3748;
+        }
+        
+        .user-email {
+            color: #718096;
+            font-size: 0.9em;
+        }
+        
+        .user-date {
+            color: #a0aec0;
+            font-size: 0.8em;
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-approve {
+            background: #48bb78;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+        
+        .btn-approve:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+        }
+        
+        .btn-reject {
+            background: #f56565;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+        
+        .btn-reject:hover {
+            background: #e53e3e;
+            transform: translateY(-2px);
+        }
+        
+        .login-form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 400px;
+            margin: 50px auto;
+        }
+        
+        .login-form h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2d3748;
+        }
+        
+        .login-form input {
+            margin-bottom: 15px;
+        }
+        
+        .admin-message {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        
+        .success-message {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
+        }
+        
+        .error-message {
+            background: #fed7d7;
+            color: #742a2a;
+            border: 1px solid #fc8181;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #718096;
+        }
+        
+        .loading i {
+            font-size: 2em;
+            margin-bottom: 20px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container" id="admin-app">
+        <!-- Écran de connexion admin -->
+        <div id="admin-login" style="display: block;">
+            <div class="login-form">
+                <h2><i class="fas fa-user-shield"></i> Connexion Admin</h2>
+                <p style="text-align: center; color: #718096; margin-bottom: 20px;">
+                    Accès réservé aux administrateurs
+                </p>
+                <input type="text" id="admin-username" placeholder="Nom d'utilisateur admin" value="admin">
+                <input type="password" id="admin-password" placeholder="Mot de passe admin" value="admin123">
+                <button onclick="adminLogin()" class="btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Se connecter
+                </button>
+                <div id="admin-auth-message" class="admin-message"></div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="http://localhost:3000" class="back-btn">
+                        <i class="fas fa-arrow-left"></i> Retour au forum
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Interface admin -->
+        <div id="admin-interface" style="display: none;">
+            <div class="admin-header">
+                <h1><i class="fas fa-user-shield"></i> Panel Administrateur</h1>
+                <div class="admin-info">
+                    <span id="admin-user">Admin</span>
+                    <a href="http://localhost:3000" class="back-btn">
+                        <i class="fas fa-arrow-left"></i> Forum
+                    </a>
+                </div>
+            </div>
+            
+            <div class="stats-grid" id="admin-stats">
+                <!-- Statistiques chargées dynamiquement -->
+            </div>
+            
+            <div class="admin-section">
+                <h2><i class="fas fa-clock"></i> Utilisateurs en Attente</h2>
+                <div id="pending-users-list">
+                    <div class="loading">
+                        <i class="fas fa-spinner"></i>
+                        <p>Chargement des utilisateurs en attente...</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="admin-section">
+                <h2><i class="fas fa-users"></i> Utilisateurs Actifs</h2>
+                <div id="active-users-list">
+                    <div class="loading">
+                        <i class="fas fa-spinner"></i>
+                        <p>Chargement des utilisateurs actifs...</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="admin-section">
+                <h2><i class="fas fa-cog"></i> Actions Administratives</h2>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <button onclick="refreshAdminData()" class="btn-primary">
+                        <i class="fas fa-sync-alt"></i> Actualiser
+                    </button>
+                    <button onclick="exportData()" class="btn-secondary">
+                        <i class="fas fa-download"></i> Exporter les données
+                    </button>
+                    <button onclick="clearOldMessages()" class="btn-reject">
+                        <i class="fas fa-trash"></i> Nettoyer vieux messages
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // ===== CONFIGURATION - BACKEND SUR PORT 8000 =====
+        const BACKEND_URL = 'http://localhost:8000';
+        const API_BASE_URL = `${BACKEND_URL}/api`;
+        
+        console.log('🔧 Admin - Configuration:');
+        console.log(`📡 Backend API: ${API_BASE_URL}`);
+        
+        let adminToken = localStorage.getItem('admin_token');
+        
+        async function initAdminApp() {
+            console.log('🚀 Initialisation panel admin...');
+            
+            // Toujours montrer l'écran de login d'abord
+            showAdminLogin();
+            
+            // Si token existe, essayer de se connecter automatiquement
+            if (adminToken) {
+                try {
+                    // Décoder le token (simulé)
+                    const credentials = atob(adminToken).split(':');
+                    document.getElementById('admin-username').value = credentials[0];
+                    document.getElementById('admin-password').value = credentials[1];
+                    await adminLogin();
+                } catch (error) {
+                    console.error('Token invalide:', error);
+                    localStorage.removeItem('admin_token');
+                }
+            }
+        }
+        
+        function showAdminLogin() {
+            document.getElementById('admin-login').style.display = 'block';
+            document.getElementById('admin-interface').style.display = 'none';
+        }
+        
+        function showAdminInterface() {
+            document.getElementById('admin-login').style.display = 'none';
+            document.getElementById('admin-interface').style.display = 'block';
+        }
+        
+        async function adminLogin() {
+            const username = document.getElementById('admin-username').value.trim();
+            const password = document.getElementById('admin-password').value.trim();
+            const messageDiv = document.getElementById('admin-auth-message');
+            
+            console.log('🔑 Tentative connexion admin:', username);
+            
+            if (!username || !password) {
+                messageDiv.textContent = 'Veuillez remplir tous les champs';
+                messageDiv.className = 'admin-message error-message';
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                const data = await response.json();
+                console.log('📥 Réponse login:', data);
+                
+                if (data.success && data.role === 'admin') {
+                    // Sauvegarder le token
+                    adminToken = btoa(`${username}:${password}`);
+                    localStorage.setItem('admin_token', adminToken);
+                    
+                    messageDiv.textContent = 'Connexion réussie!';
+                    messageDiv.className = 'admin-message success-message';
+                    
+                    // Charger les données admin
+                    await loadAdminData();
+                    showAdminInterface();
+                    
+                    // Mettre à jour le nom d'admin
+                    document.getElementById('admin-user').textContent = username;
+                    
+                } else {
+                    throw new Error(data.detail || 'Accès administrateur requis');
+                }
+                
+            } catch (error) {
+                console.error('❌ Admin login error:', error);
+                messageDiv.textContent = error.message || 'Identifiants administrateur incorrects';
+                messageDiv.className = 'admin-message error-message';
+            }
+        }
+        
+        async function loadAdminData() {
+            await Promise.all([
+                loadAdminStats(),
+                loadPendingUsers(),
+                loadActiveUsers()
+            ]);
+        }
+        
+        async function loadAdminStats() {
+            try {
+                console.log('📊 Chargement stats admin...');
+                
+                const response = await fetch(`${API_BASE_URL}/admin/stats`, {
+                    headers: { 'X-Username': 'admin' }
+                });
+                
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.detail || 'Erreur chargement stats');
+                }
+                
+                const stats = await response.json();
+                console.log('📊 Stats reçues:', stats);
+                displayAdminStats(stats);
+                
+            } catch (error) {
+                console.error('❌ Erreur chargement stats:', error);
+                document.getElementById('admin-stats').innerHTML = `
+                    <div class="error-message" style="grid-column: 1/-1; padding: 20px;">
+                        Erreur de chargement des statistiques: ${error.message}
+                    </div>
+                `;
+            }
+        }
+        
+        function displayAdminStats(stats) {
+            const statsGrid = document.getElementById('admin-stats');
+            statsGrid.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-number">${stats.total_users || 0}</div>
+                    <div class="stat-label">Utilisateurs</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${stats.online_users || 0}</div>
+                    <div class="stat-label">En ligne</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${stats.pending_users || 0}</div>
+                    <div class="stat-label">En attente</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${stats.total_messages || 0}</div>
+                    <div class="stat-label">Messages</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${stats.total_groups || 0}</div>
+                    <div class="stat-label">Groupes</div>
+                </div>
+            `;
+        }
+        
+        async function loadPendingUsers() {
+            try {
+                console.log('👥 Chargement utilisateurs en attente...');
+                
+                const response = await fetch(`${API_BASE_URL}/admin/pending`, {
+                    headers: { 'X-Username': 'admin' }
+                });
+                
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.detail || 'Erreur chargement utilisateurs en attente');
+                }
+                
+                const users = await response.json();
+                console.log('👥 Utilisateurs en attente:', users);
+                displayPendingUsers(users);
+                
+            } catch (error) {
+                console.error('❌ Erreur chargement pending:', error);
+                document.getElementById('pending-users-list').innerHTML = `
+                    <div class="error-message">
+                        Erreur de chargement: ${error.message}
+                    </div>
+                `;
+            }
+        }
+        
+        function displayPendingUsers(users) {
+            const container = document.getElementById('pending-users-list');
+            
+            if (!users || users.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-check-circle"></i>
+                        <p>Aucun utilisateur en attente d'approbation</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '<ul class="user-list">';
+            
+            users.forEach(user => {
+                const date = user.created_at ? new Date(user.created_at).toLocaleDateString('fr-FR') : 'Date inconnue';
+                html += `
+                    <li class="user-item">
+                        <div class="user-info">
+                            <div class="user-username">${user.username}</div>
+                            <div class="user-email">${user.email || 'Aucun email'}</div>
+                            <div class="user-date">Inscrit le ${date}</div>
+                        </div>
+                        <div class="user-actions">
+                            <button class="btn-approve" onclick="approveUser('${user.username}')">
+                                <i class="fas fa-check"></i> Approuver
+                            </button>
+                            <button class="btn-reject" onclick="rejectUser('${user.username}')">
+                                <i class="fas fa-times"></i> Rejeter
+                            </button>
+                        </div>
+                    </li>
+                `;
+            });
+            
+            html += '</ul>';
+            container.innerHTML = html;
+        }
+        
+        async function loadActiveUsers() {
+            try {
+                console.log('👥 Chargement utilisateurs actifs...');
+                
+                const response = await fetch(`${API_BASE_URL}/users`);
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.detail || 'Erreur chargement utilisateurs actifs');
+                }
+                
+                const users = await response.json();
+                console.log('👥 Utilisateurs actifs:', users);
+                displayActiveUsers(users);
+                
+            } catch (error) {
+                console.error('❌ Erreur chargement active users:', error);
+                document.getElementById('active-users-list').innerHTML = `
+                    <div class="error-message">
+                        Erreur de chargement: ${error.message}
+                    </div>
+                `;
+            }
+        }
+        
+        function displayActiveUsers(users) {
+            const container = document.getElementById('active-users-list');
+            
+            if (!users || users.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-users"></i>
+                        <p>Aucun utilisateur actif</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '<ul class="user-list">';
+            
+            users.forEach(user => {
+                const date = user.created_at ? new Date(user.created_at).toLocaleDateString('fr-FR') : 'Date inconnue';
+                const lastSeen = user.last_seen ? 
+                    new Date(user.last_seen).toLocaleString('fr-FR') : 'Jamais';
+                
+                html += `
+                    <li class="user-item">
+                        <div class="user-info">
+                            <div class="user-username">
+                                ${user.username}
+                                ${user.role === 'admin' ? ' <i class="fas fa-crown" style="color: #d69e2e;"></i>' : ''}
+                                ${user.online ? ' <span style="color: #48bb78;">● En ligne</span>' : ''}
+                            </div>
+                            <div class="user-date">
+                                Inscrit le ${date} | Dernière connexion: ${lastSeen}
+                            </div>
+                        </div>
+                    </li>
+                `;
+            });
+            
+            html += '</ul>';
+            container.innerHTML = html;
+        }
+        
+        async function approveUser(username) {
+            if (!confirm(`Approuver l'utilisateur "${username}" ?`)) return;
+            
+            try {
+                console.log('✅ Approbation utilisateur:', username);
+                
+                const response = await fetch(`${API_BASE_URL}/admin/users/approve`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Username': 'admin'
+                    },
+                    body: JSON.stringify({ username, action: 'approve' })
+                });
+                
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.detail || 'Erreur lors de l\'approbation');
+                }
+                
+                const data = await response.json();
+                alert(data.message || `✅ ${username} approuvé avec succès`);
+                
+                // Recharger les données
+                await loadAdminData();
+                
+            } catch (error) {
+                console.error('❌ Approve user error:', error);
+                alert('Erreur: ' + error.message);
+            }
+        }
+        
+        async function rejectUser(username) {
+            if (!confirm(`Rejeter l'inscription de "${username}" ?`)) return;
+            
+            try {
+                console.log('❌ Rejet utilisateur:', username);
+                
+                const response = await fetch(`${API_BASE_URL}/admin/users/reject`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Username': 'admin'
+                    },
+                    body: JSON.stringify({ username, action: 'reject' })
+                });
+                
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.detail || 'Erreur lors du rejet');
+                }
+                
+                const data = await response.json();
+                alert(data.message || `❌ ${username} rejeté`);
+                
+                // Recharger les données
+                await loadAdminData();
+                
+            } catch (error) {
+                console.error('❌ Reject user error:', error);
+                alert('Erreur: ' + error.message);
+            }
+        }
+        
+        async function refreshAdminData() {
+            const refreshBtn = document.querySelector('button[onclick="refreshAdminData()"]');
+            const originalText = refreshBtn.innerHTML;
+            
+            refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Actualisation...';
+            refreshBtn.disabled = true;
+            
+            try {
+                await loadAdminData();
+                alert('✅ Données actualisées avec succès!');
+            } catch (error) {
+                alert('❌ Erreur lors de l\'actualisation: ' + error.message);
+            } finally {
+                refreshBtn.innerHTML = originalText;
+                refreshBtn.disabled = false;
+            }
+        }
+        
+        function exportData() {
+            alert('📥 Fonctionnalité d\'export à implémenter');
+        }
+        
+        function clearOldMessages() {
+            if (confirm('Supprimer tous les messages de plus de 30 jours ?')) {
+                alert('🧹 Fonctionnalité de nettoyage à implémenter');
+            }
+        }
+        
+        // Démarrer l'application admin
+        document.addEventListener('DOMContentLoaded', initAdminApp);
+    </script>
+</body>
+</html>

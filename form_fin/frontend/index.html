@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum TP</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen">
+            <div class="login-container">
+                <h1><i class="fas fa-comments"></i> Forum TP</h1>
+                
+                <div class="form-container">
+                    <h2>Connexion</h2>
+                    <input type="text" id="login-username" placeholder="Nom d'utilisateur">
+                    <input type="password" id="login-password" placeholder="Mot de passe">
+                    <button onclick="login()">Se connecter</button>
+                    
+                    <div class="admin-link">
+                        <a href="/admin" target="_blank">Administration</a>
+                    </div>
+                    
+                    <hr>
+                    
+                    <h2>Inscription</h2>
+                    <input type="text" id="register-username" placeholder="Nom d'utilisateur">
+                    <input type="password" id="register-password" placeholder="Mot de passe">
+                    <input type="email" id="register-email" placeholder="Email (optionnel)">
+                    <button onclick="register()">S'inscrire</button>
+                    <p class="info-note">
+                        <i class="fas fa-info-circle"></i>
+                        Votre compte devra être approuvé par un administrateur
+                    </p>
+                </div>
+                
+                <div id="auth-message" class="message"></div>
+            </div>
+        </div>
+        
+        <!-- Main Chat Screen -->
+        <div id="main-screen" class="screen" style="display: none;">
+            <div class="sidebar">
+                <div class="user-header">
+                    <div>
+                        <h2><i class="fas fa-user"></i> <span id="current-user"></span></h2>
+                        <div id="user-role" class="user-role"></div>
+                    </div>
+                    <button onclick="logout()" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+                
+                <div class="online-users">
+                    <h3><i class="fas fa-users"></i> En ligne <span id="online-count">(0)</span></h3>
+                    <ul id="users-list"></ul>
+                </div>
+                
+                <div class="groups">
+                    <h3>
+                        <i class="fas fa-comments"></i> Groupes
+                        <button id="create-group-btn" class="icon-btn" title="Créer un groupe">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </h3>
+                    <ul id="groups-list"></ul>
+                </div>
+            </div>
+            
+            <div class="main-content">
+                <div class="chat-header">
+                    <h2 id="current-room">Général</h2>
+                    <div class="notification-badge" id="notification-badge" style="display: none;">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                </div>
+                
+                <div class="messages-container" id="messages-container"></div>
+                
+                <div class="message-input">
+                    <input type="text" id="message-input" placeholder="Votre message...">
+                    <button onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i> Envoyer
+                    </button>
+                </div>
+                
+                <div id="typing-indicator" class="typing-indicator" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
